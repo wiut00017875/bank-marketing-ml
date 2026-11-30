@@ -1,0 +1,172 @@
+{
+  "best_model": "Random Forest",
+  "thresholds": {
+    "Logistic Regression": 0.23604419649586744,
+    "KNN": 0.2185430463576159,
+    "Decision Tree": 0.6692379509599325,
+    "Random Forest": 0.6259202441526694
+  },
+  "test_results": [
+    {
+      "model": "Dummy (always 'no')",
+      "threshold": 0.5,
+      "TPR (Recall)": 0.0,
+      "TNR": 1.0,
+      "Precision": 0.0,
+      "F1": 0.0,
+      "ROC-AUC": 0.5,
+      "PR-AUC": 0.1127,
+      "Accuracy": 0.8873
+    },
+    {
+      "model": "Logistic Regression",
+      "threshold": 0.236,
+      "TPR (Recall)": 0.5201,
+      "TNR": 0.9288,
+      "Precision": 0.4814,
+      "F1": 0.5,
+      "ROC-AUC": 0.7957,
+      "PR-AUC": 0.4564,
+      "Accuracy": 0.8828
+    },
+    {
+      "model": "KNN",
+      "threshold": 0.219,
+      "TPR (Recall)": 0.5445,
+      "TNR": 0.9194,
+      "Precision": 0.4616,
+      "F1": 0.4997,
+      "ROC-AUC": 0.7958,
+      "PR-AUC": 0.4438,
+      "Accuracy": 0.8771
+    },
+    {
+      "model": "Decision Tree",
+      "threshold": 0.669,
+      "TPR (Recall)": 0.5963,
+      "TNR": 0.9071,
+      "Precision": 0.4491,
+      "F1": 0.5123,
+      "ROC-AUC": 0.7975,
+      "PR-AUC": 0.4609,
+      "Accuracy": 0.8721
+    },
+    {
+      "model": "Random Forest",
+      "threshold": 0.626,
+      "TPR (Recall)": 0.5948,
+      "TNR": 0.9168,
+      "Precision": 0.4759,
+      "F1": 0.5287,
+      "ROC-AUC": 0.8174,
+      "PR-AUC": 0.4954,
+      "Accuracy": 0.8805
+    }
+  ],
+  "cv_results": [
+    {
+      "model": "Logistic Regression",
+      "best CV PR-AUC": 0.4443,
+      "combinations tried": 8,
+      "best parameters": {
+        "C": "0.1",
+        "class_weight": "None"
+      }
+    },
+    {
+      "model": "KNN",
+      "best CV PR-AUC": 0.4272,
+      "combinations tried": 10,
+      "best parameters": {
+        "n_neighbors": "151",
+        "weights": "uniform"
+      }
+    },
+    {
+      "model": "Decision Tree",
+      "best CV PR-AUC": 0.4363,
+      "combinations tried": 36,
+      "best parameters": {
+        "class_weight": "balanced",
+        "max_depth": "10",
+        "min_samples_leaf": "100"
+      }
+    },
+    {
+      "model": "Random Forest",
+      "best CV PR-AUC": 0.4668,
+      "combinations tried": 24,
+      "best parameters": {
+        "class_weight": "balanced_subsample",
+        "max_depth": "12",
+        "max_features": "0.3",
+        "min_samples_leaf": "20"
+      }
+    }
+  ],
+  "gains": {
+    "Logistic Regression": {
+      "top 10%": 0.448,
+      "top 20%": 0.645,
+      "top 30%": 0.717,
+      "top 50%": 0.815
+    },
+    "KNN": {
+      "top 10%": 0.45,
+      "top 20%": 0.639,
+      "top 30%": 0.711,
+      "top 50%": 0.82
+    },
+    "Decision Tree": {
+      "top 10%": 0.464,
+      "top 20%": 0.641,
+      "top 30%": 0.711,
+      "top 50%": 0.82
+    },
+    "Random Forest": {
+      "top 10%": 0.478,
+      "top 20%": 0.668,
+      "top 30%": 0.743,
+      "top 50%": 0.849
+    }
+  },
+  "importance": {
+    "euribor3m": 0.25367,
+    "contact": 0.02934,
+    "days_since_last": 0.02872,
+    "cons.price.idx": 0.01646,
+    "cons.conf.idx": 0.01576,
+    "month": 0.0143,
+    "poutcome": 0.01169,
+    "day_of_week": 0.00793,
+    "campaign": 0.00569,
+    "default": 0.00535,
+    "age": 0.00355,
+    "age_group": 0.00281,
+    "education": 0.00241,
+    "total_contacts": 0.0019,
+    "was_contacted_before": 0.00094,
+    "previous": 0.00083,
+    "job": 0.00039,
+    "loan": 0.00028,
+    "housing": 0.0,
+    "marital": -0.00097
+  },
+  "split": [
+    {
+      "set": "train",
+      "rows": 28822,
+      "share_yes": 0.1127
+    },
+    {
+      "set": "validation",
+      "rows": 6177,
+      "share_yes": 0.1127
+    },
+    {
+      "set": "test",
+      "rows": 6177,
+      "share_yes": 0.1127
+    }
+  ]
+}
