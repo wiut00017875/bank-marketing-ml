@@ -26,7 +26,7 @@ metrics = get_metrics()
 if metrics:
     best = metrics["best_model"]
     best_row = next(r for r in metrics["test_results"] if r["model"] == best)
-    c4.metric(f"Best model test PR-AUC ({best})", f"{best_row['PR-AUC']:.3f}")
+    c4.metric(f"Final model test PR-AUC ({best})", f"{best_row['PR-AUC']:.3f}")
 
 st.subheader("How to use this app")
 st.markdown(

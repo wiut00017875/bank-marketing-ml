@@ -1,5 +1,6 @@
 {
   "best_model": "Random Forest",
+  "selected_by": "highest mean 5-fold CV PR-AUC on the training set",
   "thresholds": {
     "Logistic Regression": 0.23604419649586744,
     "KNN": 0.2185430463576159,
@@ -67,6 +68,8 @@
     {
       "model": "Logistic Regression",
       "best CV PR-AUC": 0.4443,
+      "CV std": 0.0258,
+      "train PR-AUC": 0.4519,
       "combinations tried": 8,
       "best parameters": {
         "C": "0.1",
@@ -76,6 +79,8 @@
     {
       "model": "KNN",
       "best CV PR-AUC": 0.4272,
+      "CV std": 0.0288,
+      "train PR-AUC": 0.4429,
       "combinations tried": 10,
       "best parameters": {
         "n_neighbors": "151",
@@ -85,7 +90,9 @@
     {
       "model": "Decision Tree",
       "best CV PR-AUC": 0.4363,
-      "combinations tried": 36,
+      "CV std": 0.027,
+      "train PR-AUC": 0.471,
+      "combinations tried": 40,
       "best parameters": {
         "class_weight": "balanced",
         "max_depth": "10",
@@ -95,7 +102,9 @@
     {
       "model": "Random Forest",
       "best CV PR-AUC": 0.4668,
-      "combinations tried": 24,
+      "CV std": 0.0278,
+      "train PR-AUC": 0.5613,
+      "combinations tried": 54,
       "best parameters": {
         "class_weight": "balanced_subsample",
         "max_depth": "12",
@@ -131,26 +140,26 @@
     }
   },
   "importance": {
-    "euribor3m": 0.25367,
-    "contact": 0.02934,
-    "days_since_last": 0.02872,
-    "cons.price.idx": 0.01646,
-    "cons.conf.idx": 0.01576,
-    "month": 0.0143,
-    "poutcome": 0.01169,
-    "day_of_week": 0.00793,
-    "campaign": 0.00569,
-    "default": 0.00535,
-    "age": 0.00355,
-    "age_group": 0.00281,
-    "education": 0.00241,
-    "total_contacts": 0.0019,
-    "was_contacted_before": 0.00094,
-    "previous": 0.00083,
-    "job": 0.00039,
-    "loan": 0.00028,
-    "housing": 0.0,
-    "marital": -0.00097
+    "euribor3m": 0.22087,
+    "days_since_last": 0.05345,
+    "contact": 0.02552,
+    "poutcome": 0.01893,
+    "cons.price.idx": 0.01151,
+    "month": 0.01042,
+    "default": 0.00451,
+    "day_of_week": 0.00437,
+    "cons.conf.idx": 0.0027,
+    "campaign": 0.00169,
+    "loan": 0.00131,
+    "age_group": 0.00118,
+    "housing": 0.00078,
+    "job": 0.00077,
+    "marital": 3e-05,
+    "education": -0.00106,
+    "age": -0.00117,
+    "total_contacts": -0.00187,
+    "previous": -0.00234,
+    "was_contacted_before": -0.00303
   },
   "split": [
     {
@@ -168,5 +177,46 @@
       "rows": 6177,
       "share_yes": 0.1127
     }
-  ]
+  ],
+  "time_split": {
+    "train rows (past)": 34999,
+    "test rows (future)": 6177,
+    "yes rate past": 0.0647,
+    "yes rate future": 0.3845,
+    "euribor mean past": 4.09,
+    "euribor mean future": 0.95,
+    "PR-AUC future": 0.4996,
+    "ROC-AUC future": 0.6273,
+    "PR-AUC random split (test)": 0.4954
+  },
+  "fold_scores": {
+    "Logistic Regression": {
+      "fold 1": 0.3934,
+      "fold 2": 0.4491,
+      "fold 3": 0.4579,
+      "fold 4": 0.4589,
+      "fold 5": 0.4623
+    },
+    "KNN": {
+      "fold 1": 0.3754,
+      "fold 2": 0.4209,
+      "fold 3": 0.4453,
+      "fold 4": 0.4352,
+      "fold 5": 0.4591
+    },
+    "Decision Tree": {
+      "fold 1": 0.3828,
+      "fold 2": 0.4476,
+      "fold 3": 0.4455,
+      "fold 4": 0.4491,
+      "fold 5": 0.4563
+    },
+    "Random Forest": {
+      "fold 1": 0.4128,
+      "fold 2": 0.4711,
+      "fold 3": 0.4838,
+      "fold 4": 0.4754,
+      "fold 5": 0.4907
+    }
+  }
 }

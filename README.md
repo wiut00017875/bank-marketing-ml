@@ -52,13 +52,15 @@ pip install -r requirements.txt        # or, for the exact same environment:
 pip install -r requirements.lock
 ```
 
+> **Windows note:** if `pip install` fails with a long-path error while installing JupyterLab, enable long paths in Windows or create the virtual environment in a short folder (for example `C:\bm\.venv`).
+
 ## Run the notebook
 
 ```bash
 jupyter notebook notebooks/bank_marketing.ipynb
 ```
 
-Run all cells (it takes about 3–5 minutes). The notebook saves the trained models to `models/`
+Run all cells (it takes about 5–8 minutes). The notebook saves the trained models to `models/`
 and the charts to `reports/figures/`. You can also run it from the command line:
 
 ```bash
@@ -88,7 +90,9 @@ docker run -p 8501:8501 bank-marketing-ml
 - `unknown` values are treated as missing and filled with the most frequent value (fitted on the training set only).
 - `pdays = 999` was wrong for 4,110 rows, so "contacted before" is taken from `previous`.
 - The data is imbalanced, so models are compared with **PR-AUC**, recall, precision and F1, not accuracy.
-- The decision threshold of each model is chosen on a separate **validation set**; the **test set** is used only once.
+- The final model is chosen with **5-fold cross-validation** on the training set (Random Forest won in all 5 folds), not with the test set.
+- The decision threshold of each model is chosen on a separate **validation set**; the **test set** is only used to report the final results.
+- An extra **time-ordered split** (train on the first 85% of calls, test on the last 15%) shows strong concept drift: ROC-AUC falls from 0.817 to 0.627, so the model must be retrained often.
 
 ## Results (test set)
 
@@ -100,7 +104,7 @@ docker run -p 8501:8501 bank-marketing-ml
 | Decision Tree | 0.596 | 0.907 | 0.449 | 0.512 | 0.797 | 0.461 |
 | **Random Forest** | 0.595 | 0.917 | 0.476 | 0.529 | 0.817 | 0.495 |
 
-Final model: **Random Forest**. Calling the top 20% of clients (by model score) reaches 66.8% of all subscribers.
+Final model: **Random Forest** (chosen by cross-validation). Calling the top 20% of clients (by model score) reaches 66.8% of all subscribers.
 
 ## Licence
 

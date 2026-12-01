@@ -25,7 +25,7 @@ probs = test_probabilities()
 
 st.markdown(f"All numbers are on the **test set** ({len(X_test):,} clients, "
             f"{y_test.mean():.1%} 'yes'). Thresholds were chosen on the validation set. "
-            f"Best model by PR-AUC: **{metrics['best_model']}**.")
+            f"Final model (chosen by 5-fold cross-validation on the training set, not by the test set): **{metrics['best_model']}**.")
 
 res = pd.DataFrame(metrics["test_results"]).set_index("model")
 st.dataframe(res.style.highlight_max(axis=0, subset=res.columns[1:], color="#c6e2c6").format(precision=3),
@@ -78,7 +78,7 @@ gains.update_layout(xaxis_title="Share of clients called (best scores first)",
 st.plotly_chart(gains, width="stretch")
 st.dataframe(pd.DataFrame(metrics["gains"]).T, width="stretch")
 
-st.header(f"Most important features ({metrics['best_model']})")
+st.header(f"Most important features ({metrics['best_model']}, permutation importance on the validation set)")
 imp = pd.Series(metrics["importance"]).sort_values().tail(12)
 st.plotly_chart(px.bar(imp, orientation="h", labels={"value": "drop in PR-AUC", "index": "feature"}),
                 width="stretch")
